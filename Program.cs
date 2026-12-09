@@ -1,4 +1,4 @@
-﻿//****************************************************************************************************************************************************************************************
+//****************************************************************************************************************************************************************************************
 //*Практическая работа №16                                                                                                                                                               *
 //*Сделал Егоров Н.Н, группа 2-ИСП                                                                                                                                                       *
 //*Задание: Написать программу, в которой описан класс "Летающее транспортное средство". Реализовать методы ввода с клавиатуры, вывода на экран и один расчётный для работы с классом.   *
@@ -83,12 +83,28 @@ namespace Практическая_работа__16
             Console.WriteLine("Здравствуйте!");
             bool exitProgram = false;
 
+            
             while (true)
             {
-                FlyingVehicle vehicle1 = new FlyingVehicle();
-                vehicle1.InputInfo();
-                vehicle1.PrintInfo();
-                vehicle1.TimeInTrip(50);
+                try
+                {
+                    FlyingVehicle vehicle1 = new FlyingVehicle();
+                    vehicle1.InputInfo();
+                    vehicle1.PrintInfo();
+                    vehicle1.TimeInTrip(50);
+                }
+                catch (FormatException fex)
+                {
+                    HandleError(fex);
+                }
+                catch (OverflowException ofex)
+                {
+                    HandleError(ofex);
+                }
+                catch (Exception ex)
+                {
+                    HandleError(ex);
+                }
 
                 while (true)
                 {
