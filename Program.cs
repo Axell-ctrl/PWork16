@@ -16,10 +16,9 @@ namespace Практическая_работа__16
     {
         string type;
         string model;
-        uint capacityPassengers;
-        uint speed;
-        uint flightAltitude;
-
+        int capacityPassengers;
+        double speed;
+        double flightAltitude;
         public FlyingVehicle()
         {
             type = "";
@@ -28,7 +27,6 @@ namespace Практическая_работа__16
             speed = 0;
             flightAltitude = 0;
         }
-
         public void PrintInfo()
         {
             Console.WriteLine("---Информация о летающем транспортном средстве---" +
@@ -36,35 +34,100 @@ namespace Практическая_работа__16
                 $"\nМодель транспорта: {model}" +
                 $"\nВместимость пассажиров: {capacityPassengers}" +
                 $"\nСкорость (в км/ч): {speed}" +
-                $"\nВысота полёта: {flightAltitude}\n");
+                $"\nВысота полёта: {flightAltitude}");
         }
         public void InputInfo()
         {
-            Console.Write("Введите тип летающего т/с: ");
-            type = Console.ReadLine();
-            Console.Write("Введите модель летающего т/с: ");
-            model = Console.ReadLine();
-            Console.Write("Введите пассажировместимость: ");
-            capacityPassengers = UInt32.Parse(Console.ReadLine());
-            Console.Write("Введите скорость летающего т/с (в км): ");
-            speed = UInt32.Parse(Console.ReadLine());
-            Console.Write("Введите высоту полёта летающего т/с (в км): ");
-            flightAltitude = UInt32.Parse(Console.ReadLine());
-        }
+            while (true)
+            {
+                Console.Write("Введите тип летающего т/с: ");
+                type = Console.ReadLine();
+                if (String.IsNullOrWhiteSpace(type))
+                {
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    Console.WriteLine("Тип летающего т/с не может быть пустым! Попробуйте ещё раз.");
+                    Console.ForegroundColor = ConsoleColor.White;
+                    continue;
+                }
+                break;
+            }
 
-        public void TimeInTrip(uint speed)
+            while (true)
+            {
+                Console.Write("Введите модель летающего т/с: ");
+                model = Console.ReadLine();
+                if (String.IsNullOrWhiteSpace(model))
+                {
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    Console.WriteLine("Модель летающего т/с не может быть пустой! Попробуйте ещё раз.");
+                    Console.ForegroundColor = ConsoleColor.White;
+                    continue;
+                }
+                break;
+            }
+
+            while (true)
+            {
+                Console.Write("Введите пассажировместимость: ");
+                capacityPassengers = Int32.Parse(Console.ReadLine());
+                if (capacityPassengers <= 0)
+                {
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    Console.WriteLine("Пассажировместимость не может быть меньше нуля! Попробуйте ещё раз.");
+                    Console.ForegroundColor = ConsoleColor.White;
+                    continue;
+                }
+                break;
+            }
+
+            while (true)
+            {
+                Console.Write("Введите скорость летающего т/с (в км/ч): ");
+                speed = Double.Parse(Console.ReadLine());
+                if (speed <= 0)
+                {
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    Console.WriteLine("Скорость должна быть числом больше нуля! Попробуйте ещё раз.");
+                    Console.ForegroundColor = ConsoleColor.White;
+                    continue;
+                }
+                break;
+            }
+            while (true)
+            {
+                Console.Write("Введите высоту полёта летающего т/с (в км): ");
+                flightAltitude = Double.Parse(Console.ReadLine());
+                if (flightAltitude < 0)
+                {
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    Console.WriteLine("Высота полёта не может быть отрицательной! Попробуйте ещё раз.");
+                    Console.ForegroundColor = ConsoleColor.White;
+                    continue;
+                }
+                break;
+            }
+        }
+        public void CalculateClimbTime()
         {
-            Console.WriteLine("Введите скорость ветра (+ в вашу сторону, - противостоящий): ");
-            int speedWind = Int32.Parse(Console.ReadLine());
-            Console.WriteLine("Введите расстояние маршрута: ");
-            uint distance = UInt32.Parse(Console.ReadLine());
-            Console.WriteLine($"Затраченное время в пути: {(speed + speedWind) / distance}");
-        }
-        ~FlyingVehicle()
-        {
+            double climbRate;
+            while (true)
+            {
+                Console.Write("Введите набор высоты полёта (в м/с): ");
+                climbRate = Double.Parse(Console.ReadLine());
+                if (climbRate <= 0)
+                {
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    Console.WriteLine("Значение набора высоты полёта должно быть больше нуля! Попробуйте ещё раз.");
+                    Console.ForegroundColor = ConsoleColor.White;
+                    continue;
+                }
+                break;
+            }
+                double timeSeconds = (flightAltitude * 1000.0) / climbRate;
+                double timeMinutes = timeSeconds / 60.0;
 
+                Console.WriteLine($"Точное время набора высоты ({flightAltitude} км): {timeMinutes} мин.");
         }
-
     }
     internal class Program
     {
@@ -83,7 +146,6 @@ namespace Практическая_работа__16
             Console.WriteLine("Здравствуйте!");
             bool exitProgram = false;
 
-            
             while (true)
             {
                 try
@@ -91,7 +153,7 @@ namespace Практическая_работа__16
                     FlyingVehicle vehicle1 = new FlyingVehicle();
                     vehicle1.InputInfo();
                     vehicle1.PrintInfo();
-                    vehicle1.TimeInTrip(50);
+                    vehicle1.CalculateClimbTime();
                 }
                 catch (FormatException fex)
                 {
@@ -100,6 +162,7 @@ namespace Практическая_работа__16
                 catch (OverflowException ofex)
                 {
                     HandleError(ofex);
+                    continue;
                 }
                 catch (Exception ex)
                 {
