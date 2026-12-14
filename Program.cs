@@ -14,44 +14,33 @@ namespace Практическая_работа__16
 {
     class FlyingVehicle
     {
-        string type;
         string model;
-        int capacityPassengers;
+        int releaseYear;
+        double emptyWeight;
         double speed;
-        double flightAltitude;
+        double fuelCapacity;
+        double fuelConsumption;
         public FlyingVehicle()
         {
-            type = "";
             model = "";
-            capacityPassengers = 0;
+            releaseYear = 0;
+            emptyWeight = 0;
             speed = 0;
-            flightAltitude = 0;
+            fuelCapacity = 0;
+            fuelConsumption = 0;
         }
         public void PrintInfo()
         {
             Console.WriteLine("---Информация о летающем транспортном средстве---" +
-                $"\nТип транспорта: {type}" +
                 $"\nМодель транспорта: {model}" +
-                $"\nВместимость пассажиров: {capacityPassengers}" +
+                $"\nГод выпуска: {releaseYear}" +
+                $"\nМасса пустого аппарата (в кг): {emptyWeight}" +
                 $"\nСкорость (в км/ч): {speed}" +
-                $"\nВысота полёта: {flightAltitude}");
+                $"\nЗапас топлива (в кг): {fuelCapacity}" +
+                $"\nРасход топлива (в кг/ч): {fuelConsumption}");
         }
         public void InputInfo()
         {
-            while (true)
-            {
-                Console.Write("Введите тип летающего т/с: ");
-                type = Console.ReadLine();
-                if (String.IsNullOrWhiteSpace(type))
-                {
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    Console.WriteLine("Тип летающего т/с не может быть пустым! Попробуйте ещё раз.");
-                    Console.ForegroundColor = ConsoleColor.White;
-                    continue;
-                }
-                break;
-            }
-
             while (true)
             {
                 Console.Write("Введите модель летающего т/с: ");
@@ -68,12 +57,26 @@ namespace Практическая_работа__16
 
             while (true)
             {
-                Console.Write("Введите пассажировместимость: ");
-                capacityPassengers = Int32.Parse(Console.ReadLine());
-                if (capacityPassengers <= 0)
+                Console.Write("Введите год выпуска: ");
+                releaseYear = Int32.Parse(Console.ReadLine());
+                if (releaseYear <= 0)
                 {
                     Console.ForegroundColor = ConsoleColor.Red;
-                    Console.WriteLine("Пассажировместимость не может быть меньше нуля! Попробуйте ещё раз.");
+                    Console.WriteLine("Год выпуска должен быть больше нуля! Попробуйте ещё раз.");
+                    Console.ForegroundColor = ConsoleColor.White;
+                    continue;
+                }
+                break;
+            }
+
+            while (true)
+            {
+                Console.Write("Введите массу пустого аппарата (в кг): ");
+                emptyWeight = Double.Parse(Console.ReadLine());
+                if (emptyWeight <= 0)
+                {
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    Console.WriteLine("Масса пустого аппарата должна быть больше нуля! Попробуйте ещё раз.");
                     Console.ForegroundColor = ConsoleColor.White;
                     continue;
                 }
@@ -93,40 +96,42 @@ namespace Практическая_работа__16
                 }
                 break;
             }
+
             while (true)
             {
-                Console.Write("Введите высоту полёта летающего т/с (в км): ");
-                flightAltitude = Double.Parse(Console.ReadLine());
-                if (flightAltitude < 0)
+                Console.Write("Введите запас топлива (в кг): ");
+                fuelCapacity = Double.Parse(Console.ReadLine());
+                if (fuelCapacity <= 0)
                 {
                     Console.ForegroundColor = ConsoleColor.Red;
-                    Console.WriteLine("Высота полёта не может быть отрицательной! Попробуйте ещё раз.");
+                    Console.WriteLine("Запас топлива должен быть больше нуля! Попробуйте ещё раз.");
+                    Console.ForegroundColor = ConsoleColor.White;
+                    continue;
+                }
+                break;
+            }
+
+            while (true)
+            {
+                Console.Write("Введите расход топлива (в кг/ч): ");
+                fuelConsumption = Double.Parse(Console.ReadLine());
+                if (fuelConsumption <= 0)
+                {
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    Console.WriteLine("Расход топлива должен быть больше нуля! Попробуйте ещё раз.");
                     Console.ForegroundColor = ConsoleColor.White;
                     continue;
                 }
                 break;
             }
         }
-        public void CalculateClimbTime()
+        public void CalculateMaxRange()
         {
-            double climbRate;
-            while (true)
-            {
-                Console.Write("Введите набор высоты полёта (в м/с): ");
-                climbRate = Double.Parse(Console.ReadLine());
-                if (climbRate <= 0)
-                {
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    Console.WriteLine("Значение набора высоты полёта должно быть больше нуля! Попробуйте ещё раз.");
-                    Console.ForegroundColor = ConsoleColor.White;
-                    continue;
-                }
-                break;
-            }
-                double timeSeconds = (flightAltitude * 1000.0) / climbRate;
-                double timeMinutes = timeSeconds / 60.0;
+            double flightHours = fuelCapacity / fuelConsumption;
+            double maxRange = flightHours * speed;
 
-                Console.WriteLine($"Точное время набора высоты ({flightAltitude} км): {timeMinutes} мин.");
+            Console.WriteLine($"Максимальное время в полёте: {Math.Round(flightHours, 2)} ч.");
+            Console.WriteLine($"Максимальная дальность полёта: {Math.Round(maxRange, 2)} км.");
         }
     }
     internal class Program
@@ -153,7 +158,7 @@ namespace Практическая_работа__16
                     FlyingVehicle vehicle1 = new FlyingVehicle();
                     vehicle1.InputInfo();
                     vehicle1.PrintInfo();
-                    vehicle1.CalculateClimbTime();
+                    vehicle1.CalculateMaxRange();
                 }
                 catch (FormatException fex)
                 {
