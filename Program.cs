@@ -79,10 +79,10 @@ namespace Практическая_работа__16
                 {
                     Console.Write("Введите год выпуска: ");
                     releaseYear = UInt32.Parse(Console.ReadLine());
-                    if (releaseYear >= 1903)
+                    if (releaseYear >= 1903 && releaseYear <= 2026)
                         break;
                     Console.ForegroundColor = ConsoleColor.Red;
-                    Console.WriteLine("Год выпуска не может быть раньше 1903 года. Попробуйте ещё раз!");
+                    Console.WriteLine("Год выпуска не может быть раньше 1903 года и не позже 2026 года. Попробуйте ещё раз!");
                     Console.ForegroundColor = ConsoleColor.White;
                 }
                 catch (FormatException fex)
