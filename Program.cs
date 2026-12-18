@@ -1,63 +1,41 @@
-//****************************************************************************************************************************************************************************************
-//*Практическая работа №16                                                                                                                                                               *
-//*Сделал Егоров Н.Н, группа 2-ИСП                                                                                                                                                       *
-//*Задание: Написать программу, в которой описан класс "Летающее транспортное средство". Реализовать методы ввода с клавиатуры, вывода на экран и один расчётный для работы с классом.   *
-//****************************************************************************************************************************************************************************************
+//************************************************************************************************************************************
+//*Практическая работа №17                                                                                                           *
+//*Сделал Егоров Н.Н, группа 2-ИСП                                                                                                   *
+//*Задание: Сделать родительский класс абстрактным, добавить наследника с новым полем и переопределить абстрактный расчётный метод.  *
+//************************************************************************************************************************************
 using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace Практическая_работа__16
+namespace Практическая_работа__17
 {
-    class FlyingVehicle
+    abstract class FlyingVehicle
     {
         string model;
         uint releaseYear;
         double emptyWeight;
         double speed;
-        double fuelCapacity;
-        double fuelConsumption;
-        static void HandleError(Exception ex)
-        {
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine($"Что-то пошло не так! Ошибка: {ex.Message} Попробуйте ещё раз.");
-            Console.ForegroundColor = ConsoleColor.White;
-        }
+
+        protected double Speed { get { return speed; } }
         public FlyingVehicle()
         {
-            model = "";
-            releaseYear = 0;
-            emptyWeight = 0;
-            speed = 0;
-            fuelCapacity = 0;
-            fuelConsumption = 0;
+            Console.WriteLine("--- Сработал конструктор класса летающего транспортного средства ---");
         }
 
-        public FlyingVehicle(string model, uint releaseYear, double emptyWeight, double speed, double fuelCapacity, double fuelConsumption)
+        ~FlyingVehicle()
         {
-            this.model = model;
-            this.releaseYear = releaseYear;
-            this.emptyWeight = emptyWeight;
-            this.speed = speed;
-            this.fuelCapacity = fuelCapacity;
-            this.fuelConsumption = fuelConsumption;
+            Console.WriteLine("Объект класса FlyingVehicle удалён из памяти.");
+            Console.ReadKey();
         }
 
-        void PrintInfo()
+        protected virtual void PrintInfo()
         {
             Console.WriteLine("\n--- Информация о летающем транспортном средстве ---" +
                 $"\nМодель транспорта: {model}" +
                 $"\nГод выпуска: {releaseYear}" +
                 $"\nМасса пустого аппарата (в кг): {emptyWeight}" +
-                $"\nСкорость (в км/ч): {speed}" +
-                $"\nЗапас топлива (в кг): {fuelCapacity}" +
-                $"\nРасход топлива (в кг/ч): {fuelConsumption}");
+                $"\nСкорость (в км/ч): {speed}");
         }
 
-        void InputInfo()
+        protected virtual void InputInfo()
         {
             while (true)
             {
@@ -87,15 +65,15 @@ namespace Практическая_работа__16
                 }
                 catch (FormatException fex)
                 {
-                    HandleError(fex);
+                    Program.HandleError(fex);
                 }
                 catch (OverflowException ofex)
                 {
-                    HandleError(ofex);
+                    Program.HandleError(ofex);
                 }
                 catch (Exception ex)
                 {
-                    HandleError(ex);
+                    Program.HandleError(ex);
                 }
             }
 
@@ -113,15 +91,15 @@ namespace Практическая_работа__16
                 }
                 catch (FormatException fex)
                 {
-                    HandleError(fex);
+                    Program.HandleError(fex);
                 }
                 catch (OverflowException ofex)
                 {
-                    HandleError(ofex);
+                    Program.HandleError(ofex);
                 }
                 catch (Exception ex)
                 {
-                    HandleError(ex);
+                    Program.HandleError(ex);
                 }
             }
 
@@ -139,17 +117,46 @@ namespace Практическая_работа__16
                 }
                 catch (FormatException fex)
                 {
-                    HandleError(fex);
+                    Program.HandleError(fex);
                 }
                 catch (OverflowException ofex)
                 {
-                    HandleError(ofex);
+                    Program.HandleError(ofex);
                 }
                 catch (Exception ex)
                 {
-                    HandleError(ex);
+                    Program.HandleError(ex);
                 }
             }
+        }
+
+        protected void CalculateSpeedInMetersPerSecond()
+        {
+            double speedMs = speed / 3.6;
+            Console.WriteLine($"\nСкорость в метрах в секунду: {Math.Round(speedMs, 2)} м/с.");
+        }
+
+        protected abstract void CalculateMaxRange();
+    }
+
+    class Airplane : FlyingVehicle
+    {
+        double fuelCapacity;
+        double fuelConsumption;
+
+        public Airplane() : base()
+        {
+            Console.WriteLine("Создание объекта 'Самолёт'");
+        }
+
+        ~Airplane()
+        {
+            Console.WriteLine("Объект класса Airplane удалён из памяти.");
+        }
+
+        protected override void InputInfo()
+        {
+            base.InputInfo();
 
             while (true)
             {
@@ -165,15 +172,15 @@ namespace Практическая_работа__16
                 }
                 catch (FormatException fex)
                 {
-                    HandleError(fex);
+                    Program.HandleError(fex);
                 }
                 catch (OverflowException ofex)
                 {
-                    HandleError(ofex);
+                    Program.HandleError(ofex);
                 }
                 catch (Exception ex)
                 {
-                    HandleError(ex);
+                    Program.HandleError(ex);
                 }
             }
 
@@ -191,60 +198,76 @@ namespace Практическая_работа__16
                 }
                 catch (FormatException fex)
                 {
-                    HandleError(fex);
+                    Program.HandleError(fex);
                 }
                 catch (OverflowException ofex)
                 {
-                    HandleError(ofex);
+                    Program.HandleError(ofex);
                 }
                 catch (Exception ex)
                 {
-                    HandleError(ex);
+                    Program.HandleError(ex);
                 }
             }
         }
 
-        void CalculateMaxRange()
+        protected override void PrintInfo()
+        {
+            base.PrintInfo();
+            Console.WriteLine($"Запас топлива (в кг): {fuelCapacity}" +
+                $"\nРасход топлива (в кг/ч): {fuelConsumption}");
+        }
+
+        protected override void CalculateMaxRange()
         {
             double flightHours = fuelCapacity / fuelConsumption;
-            double maxRange = flightHours * speed;
-
-            Console.WriteLine($"\nМаксимальное время в полёте: {Math.Round(flightHours, 2)} ч.");
+            double maxRange = flightHours * Speed;
+            Console.WriteLine($"Максимальное время в полёте: {Math.Round(flightHours, 2)} ч.");
             Console.WriteLine($"Максимальная дальность полёта: {Math.Round(maxRange, 2)} км.");
         }
-
-        public static void ProcessFlyingVehicle()
+        void DetermineFlightCategory()
         {
-            FlyingVehicle vehicle = new FlyingVehicle();
-            vehicle.InputInfo();
-            vehicle.PrintInfo();
-            vehicle.CalculateMaxRange();
+            double maxRange = (fuelCapacity / fuelConsumption) * Speed;
+            string category;
+            if (maxRange >= 6000)
+                category = "Дальнемагистральный";
+            else if (maxRange >= 2500)
+                category = "Среднемагистральный";
+            else
+                category = "Ближнемагистральный";
+            Console.WriteLine($"Категория самолёта по дальности: {category}.");
+        }
+        public static void ProcessAirplane()
+        {
+            Airplane airplane = new Airplane();
+            airplane.InputInfo();
+            airplane.PrintInfo();
+            airplane.CalculateSpeedInMetersPerSecond();
+            airplane.CalculateMaxRange();
+            airplane.DetermineFlightCategory();
         }
     }
-
     internal class Program
     {
-        static void HandleError(Exception ex)
+        public static void HandleError(Exception ex)
         {
             Console.ForegroundColor = ConsoleColor.Red;
             Console.WriteLine($"Что-то пошло не так! Ошибка: {ex.Message} Попробуйте ещё раз.");
             Console.ForegroundColor = ConsoleColor.White;
         }
-
         static void Main(string[] args)
         {
             Console.BackgroundColor = ConsoleColor.DarkBlue;
             Console.ForegroundColor = ConsoleColor.White;
             Console.Clear();
-            Console.Title = "Практическая работа №16";
+            Console.Title = "Практическая работа №17";
             Console.WriteLine("Здравствуйте!");
             bool exitProgram = false;
-
             while (true)
             {
                 try
                 {
-                    FlyingVehicle.ProcessFlyingVehicle();
+                    Airplane.ProcessAirplane();
                 }
                 catch (FormatException fex)
                 {
@@ -261,7 +284,6 @@ namespace Практическая_работа__16
                     HandleError(ex);
                     continue;
                 }
-
                 while (true)
                 {
                     try
